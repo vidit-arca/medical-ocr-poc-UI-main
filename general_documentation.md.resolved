@@ -1,0 +1,72 @@
+# Medical Document Intelligence System: Project Overview
+
+## 📖 What is this Project?
+This is a **Smart Medical Document Assistant**. It is a software tool designed to automatically read, understand, and organize messy medical paperwork.
+
+Imagine having a super-fast assistant who can look at a pile of PDF files, scanned images, and photos of medical records, and instantly type out all the important information into a neat, organized digital dashboard. That is what this system does.
+
+---
+
+## ❓ Why Do We Need It?
+Medical records are often "unstructured." They come in different formats:
+*   **PDFs** from different labs.
+*   **Scanned images** of old reports.
+*   **Photos** of prescriptions.
+
+**The Problem**:
+*   It takes a long time for humans to read and type this data into a computer.
+*   It is easy to make mistakes (typos).
+*   It is hard to find specific information later (e.g., "What was my hemoglobin level last year?").
+
+**The Solution**:
+This project automates that entire process using **Artificial Intelligence (AI)**.
+
+---
+
+## 🚀 How It Works (The "Magic")
+You don't need to be a tech expert to use it. Here is the simple workflow:
+
+1.  **Upload**: You drag and drop a batch of files (PDFs, Images) into the system.
+2.  **Auto-Classification**: The system looks at each file and decides: *"Is this a Lab Report? A Prescription? A Referral letter?"*
+3.  **Reading (OCR)**: It uses advanced technology (Optical Character Recognition) to read every word on the page, even if the layout is complex.
+4.  **Understanding (AI)**: A smart "Brain" (Large Language Model) reads the text and picks out the important details:
+    *   **Patient Name**: "John Doe"
+    *   **Test Result**: "Hemoglobin: 12.5"
+    *   **Flag**: "High" or "Low"
+5.  **Organizing**: It automatically creates a folder for each patient and sorts their documents by category.
+
+---
+
+## ✨ Key Features
+
+### 1. Smart Sorting
+You don't need to rename your files or sort them into folders manually. The system does it for you. It groups everything by **Patient Name**.
+
+### 2. Real-Time Progress
+You can watch the system work in real-time. You'll see status bars showing exactly what is happening: *"Reading file..."*, *"Extracting data..."*, *"Done!"*.
+
+### 3. "Dhanvantari" Intelligence
+The AI has different "personas" to handle different documents better:
+*   **For Lab Reports**: It acts like a **Pathologist**, looking for abnormal values and diagnosis summaries.
+*   **For Referrals**: It acts like a **Care Coordinator**, finding out which doctor is referring to whom and why.
+
+### 4. Side-by-Side View
+The dashboard lets you see the **Original Document** on the left and the **Extracted Data** on the right, so you can easily verify the accuracy.
+
+---
+
+## 🎯 Benefits
+
+*   **Save Time**: Process hundreds of documents in minutes instead of hours.
+*   **Reduce Errors**: AI doesn't get tired or make typos like humans do.
+*   **Better Care**: Doctors can see a patient's history instantly without digging through paper files.
+*   **Privacy First**: The "Brain" (AI) that understands the medical terms runs **locally** on the machine, keeping sensitive patient data private.
+
+---
+
+## 🏁 How to Use It
+
+1.  **Open the App**: Launch the web dashboard in your browser.
+2.  **Click "Upload"**: Select all your medical files at once.
+3.  **Wait a Moment**: Watch the progress bars as the AI processes them.
+4.  **Explore**: Click on a Patient's name in the sidebar to see their sorted records and extracted details.

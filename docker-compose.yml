@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  # 1. Frontend (React + Nginx)
+  frontend:
+    build: .
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+  # 2. Backend (FastAPI)
+  backend:
+    build: ./backend_ocr
+    environment:
+      - LANDING_API_KEY=${LANDING_API_KEY}
+      # Use the service name 'ollama' to talk to the container
+      - OLLAMA_URL=http://ollama:11434
+      # Access the classifier running on the HOST machine
+      - CLASSIFIER_URL=http://host.docker.internal:3050/document_inference/
+    ports:
+      - "8001:8001"
+    networks:
+      - app-network
+
+  # 3. Ollama (Local LLM)
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+    # Memory configuration to prevent OOM kills (increased for Mistral)
+    deploy:
+      resources:
+        limits:
+          memory: 6G  # Maximum memory allocation (enough for Mistral's 4.5GB)
+        reservations:
+          memory: 3G  # Guaranteed minimum memory
+    shm_size: '1gb'  # Shared memory for model loading
+    restart: unless-stopped
+    # Uncomment the GPU section below if you have a GPU and nvidia-container-toolkit installed
+    # deploy:
+    #   resources:
+    #     limits:
+    #       memory: 8G
+    #     reservations:
+    #       memory: 4G
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  ollama_data:
